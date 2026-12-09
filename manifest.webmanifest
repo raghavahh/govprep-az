@@ -1,0 +1,47 @@
+{
+  "id": "./",
+  "name": "Raghavendra’s GovPrep A–Z",
+  "short_name": "GovPrep A–Z",
+  "description": "Topic-by-topic government exam preparation, notes, practice and progress.",
+  "lang": "en-IN",
+  "start_url": "./#dashboard",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#1f5946",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "web/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "web/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "web/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Continue learning",
+      "url": "./#dashboard"
+    },
+    {
+      "name": "Study topics",
+      "url": "./#curriculum"
+    },
+    {
+      "name": "Practice",
+      "url": "./#practice"
+    }
+  ]
+}

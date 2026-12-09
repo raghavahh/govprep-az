@@ -1,5 +1,11 @@
 # Verification record — 9 December 2026
 
+## Topic-first and PWA update
+
+The current suite has **36 passing automated checks**. It covers the topic workspace, watch/finish/mastery separation, finished and unfinished filtering, old backup migration, timestamped embeds, exam-route filtering, PWA manifest icons, atomic shell caching, offline reads, cache scope isolation and explicit service-worker update activation.
+
+The service-worker tests execute the real generated worker against controlled cache and network adapters. They verify offline behaviour in that adapter, not an installed phone app. Browser installation prompts, OS home-screen launch and creator-restricted YouTube playback depend on the actual browser/device and are not guaranteed by those tests. See the live-browser notes added for this release after deployment.
+
 ## GitHub Pages correction
 
 GitHub Pages had been enabled for `main` at the repository root, but no root `index.html` existed. This caused the README to appear instead of the application. The build now generates that entry point with relative `web/` assets, plus `.nojekyll`. The site displays Pithani Raghavendra’s name. All three project Markdown documents remain included in the source repository.

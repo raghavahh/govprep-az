@@ -4,9 +4,21 @@
 
 Created by **Pithani Raghavendra**. Use the website directly in your browser; no download or terminal setup is needed for the hosted version.
 
+## Topic-first learning and PWA
+
+Open **Study topics**, choose a subject, level or exam route, and open a topic. Its videos, notes, learning stages, practice links and exam guidance stay together. Click **Watch the lesson here** to load YouTube inside the page. You can choose another related lesson or go fullscreen without leaving the topic. If a creator restricts embedding, use the YouTube fallback link.
+
+The three learning-depth tabs are **Beginner → Medium → Hard**. They guide understanding, independent solving and exam-style practice. The suggested level is an editorial learning aid, not an official exam difficulty label. A topic section taken from a published video timestamp is clearly distinguished from general chapter background.
+
+Watch status, topic completion and mastery are separate. **Mark lesson watched** records your own watch checklist. **Mark topic finished** moves it out of the unfinished queue. Mastery still requires its evidence checklist. Existing notes, bookmarks and progress are migrated without changing the browser storage key. Backups now include topic completion, watched lessons and your selected exam goal.
+
+The hosted website is an installable PWA with standard 192/512px icons, a maskable icon and an Apple touch icon. Use **Install app**, your browser’s install menu, or iPhone Share → Add to Home Screen. Support and browser prompts vary. After the app reports **Offline study ready**, the cached curriculum, guides, practice and interface can open offline. Local notes and progress remain available. **YouTube videos and external sources still require internet; video media is never cached.**
+
+New service-worker versions wait until you choose **Update app**. Caches are restricted to this application’s URL scope so other sites under the GitHub username are not intercepted or cleared. The standalone HTML works without a server, but PWA installation and service-worker caching require the hosted HTTPS version (or localhost for development).
+
 GitHub Pages uses `main` → `/(root)`. The root `index.html` loads the application from `web/` using relative URLs, so it works under `/govprep-az/`. The `.nojekyll` file ensures that GitHub serves the app directly rather than turning this README into the homepage. Run the build before pushing source changes.
 
-All project Markdown documents are tracked: this README, `VERIFICATION.md`, and `gov-jobs-az-lifetime-v2.md`.
+All project Markdown documents are tracked, including this README, `VERIFICATION.md`, `LEARNING_DESIGN.md` and `gov-jobs-az-lifetime-v2.md`.
 
 Open **GOV_JOBS_AZ.html** in a modern browser to use the self-contained version. It includes the complete curriculum, chapter resources, learning guides, practice questions and all interface code. Video viewing needs an internet connection. The application itself has no external package or font dependency.
 
@@ -47,7 +59,7 @@ Progress is stored in the browser, separately for each origin or local-file cont
 ## Checks
 
 ```powershell
-node --test tests/core.test.mjs tests/render.test.mjs
+node --test tests/*.test.mjs
 ```
 
 The checks cover curriculum preservation, source-document consistency, resource references, timestamp targets, state transitions, backup validation, search, date handling, question keys, generated markup and all nine screen render functions. Render smoke tests use a DOM adapter; they are not real-browser or visual layout tests.
