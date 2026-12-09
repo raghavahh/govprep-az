@@ -6,6 +6,10 @@ GitHub Pages had been enabled for `main` at the repository root, but no root `in
 
 Target: https://raghavahh.github.io/govprep-az/
 
+The Pages deployment for commit `d092926f18ecaae1e53b863f3a6ada3fe5ddcf28` completed successfully. Live browser checks verified Raghavendra branding, the rendered dashboard, curriculum search (including a single matching percentages topic), the topic guide and timestamped YouTube links, and navigation into the matching practice chapter. The live layout was visually inspected. A follow-up style correction keeps all sidebar navigation reachable on short browser windows.
+
+The automated suite now has **19 passing checks**, including the root Pages entry point, relative asset paths and owner branding. These live checks supersede the initial browser-access limitation noted below. Full video playback and full-course content review remain outside the verified coverage.
+
 ## Delivered content
 
 | Item | Count / result |
