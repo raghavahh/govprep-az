@@ -112,7 +112,8 @@ function createPwa({notify}){
   if(!state.supported)return;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(updateRequested)location.reload();});
   try{
-   registration=await navigator.serviceWorker.register(new URL('./sw.js',document.baseURI),{scope:new URL('./',document.baseURI).pathname,updateViaCache:'none'});
+   const revision=document.querySelector('meta[name="app-version"]')?.content||'development';
+   registration=await navigator.serviceWorker.register(new URL('./sw.js?v='+encodeURIComponent(revision),document.baseURI),{scope:new URL('./',document.baseURI).pathname,updateViaCache:'none'});
    const waiting=()=>{if(registration.waiting){state.updateReady=true;refresh();}};waiting();
    registration.addEventListener('updatefound',()=>{const worker=registration.installing;if(worker)worker.addEventListener('statechange',()=>{if(worker.state==='installed'){waiting();if(!navigator.serviceWorker.controller){state.offlineReady=true;refresh();}}});});
    await navigator.serviceWorker.ready;state.offlineReady=true;refresh();registration.update().catch(()=>{});

@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import {buildPwa} from './pwa-build.mjs';
 const curriculum=JSON.parse(fs.readFileSync('gov-jobs-az-lifetime-v2.json','utf8'));
 const candidates=JSON.parse(fs.readFileSync('research-candidates.json','utf8'));
@@ -9,20 +10,24 @@ const resources=selections.map(s=>{const c=candidates.find(c=>c.videoId===s.vide
 const data={...curriculum,resources,lessons,buildDate:'2026-12-09',resourcePolicy:'Selected by title and available description. Full playback and every topic coverage have not been reviewed.'};
 fs.mkdirSync('web',{recursive:true});
 fs.writeFileSync('web/data.js','window.AZ_DATA='+JSON.stringify(data).replace(/</g,'\\u003c')+';');
-const html=fs.readFileSync('web/index.html','utf8');
-// GitHub Pages publishes main/(root). Keep all assets relative so the
-// project site works under /govprep-az/ without a custom domain.
-const githubIndex=html.replace('href="icon.svg"','href="web/icon.svg"').replace('href="icons/apple-touch-icon.png"','href="web/icons/apple-touch-icon.png"').replace('href="style.css"','href="web/style.css"').replace('src="data.js"','src="web/data.js"').replace('src="app.js"','src="web/app.js"');
-fs.writeFileSync('index.html',githubIndex);
+const html=fs.readFileSync('web/template.html','utf8');
 fs.writeFileSync('.nojekyll','');
 const css=fs.readFileSync('web/style.css','utf8');
 const core=fs.readFileSync('web/core.js','utf8').replace(/export /g,'');
 const strip=source=>source.replace(/^import [^\n]+\n/gm,'').replace(/export /g,'');
 const app=strip(fs.readFileSync('web/app.js','utf8'));
 const modules=['learning.js','pwa.js','academy.js'].map(file=>strip(fs.readFileSync(path.join('web',file),'utf8'))).join('\n');
-const standalone=html.replace('<link rel="icon" href="icon.svg" type="image/svg+xml">','').replace('<link rel="manifest" href="manifest.webmanifest">','').replace('<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">','').replace('<link rel="stylesheet" href="style.css">',`<style>${css}</style>`).replace('<script defer src="data.js"></script><script type="module" src="app.js"></script>',`<script>${fs.readFileSync('web/data.js','utf8')}</script><script type="module">${core}\n${modules}\n${app}</script>`);
+const bundle=core+'\n'+modules+'\n'+app;
+const assetDir='web/assets';fs.mkdirSync(assetDir,{recursive:true});
+function asset(label,extension,bytes){const name=label+'-'+crypto.createHash('sha256').update(bytes).digest('hex').slice(0,14)+'.'+extension;fs.writeFileSync(path.join(assetDir,name),bytes);return 'assets/'+name;}
+const release={app:asset('app','js',bundle),data:asset('data','js',fs.readFileSync('web/data.js')),css:asset('style','css',css)};
+const standalone=html.replace('<link rel="icon" href="icon.svg" type="image/svg+xml">','').replace('<link rel="manifest" href="manifest.webmanifest">','').replace('<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">','').replace('<link rel="stylesheet" href="style.css">',`<style>${css}</style>`).replace('<script defer src="data.js"></script><script type="module" src="app.js"></script>',`<script>${fs.readFileSync('web/data.js','utf8')}</script><script type="module">${bundle}</script>`);
 fs.writeFileSync('GOV_JOBS_AZ.html',standalone);
-const revision=buildPwa();
+const revision=buildPwa(Object.values(release));
+function entry(prefix){return html.replace('<meta name="theme-color"',`<meta name="app-version" content="${revision}"><meta name="theme-color"`).replace('href="icon.svg"',`href="${prefix}icon.svg"`).replace('href="icons/apple-touch-icon.png"',`href="${prefix}icons/apple-touch-icon.png"`).replace('href="style.css"',`href="${prefix}${release.css}"`).replace('src="data.js"',`src="${prefix}${release.data}"`).replace('src="app.js"',`src="${prefix}${release.app}"`);}
+fs.writeFileSync('index.html',entry('web/'));
+fs.writeFileSync('web/index.html',entry(''));
+fs.writeFileSync('web/release.json',JSON.stringify({revision,...release},null,2)+'\n');
 fs.mkdirSync('dist',{recursive:true});
 fs.cpSync('web','dist',{recursive:true});
 console.log(`PWA revision: ${revision}`);

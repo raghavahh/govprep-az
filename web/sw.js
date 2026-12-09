@@ -1,9 +1,9 @@
 /* GovPrep A-Z offline app shell. Video media is never cached. */
-const REVISION="0e2e41dcacbce8";
+const REVISION="9ff5562bbca45f";
 const SCOPE=new URL(self.registration.scope);
 const PREFIX='govprep-az:'+SCOPE.pathname+':';
 const CACHE=PREFIX+REVISION;
-const URLS=["./","./index.html","./manifest.webmanifest","./app.js","./core.js","./academy.js","./learning.js","./pwa.js","./data.js","./style.css","./icon.svg","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./icons/apple-touch-icon.png"].map(path=>new URL(path,SCOPE).href);
+const URLS=["./","./index.html","./manifest.webmanifest","./icon.svg","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./icons/apple-touch-icon.png","./assets/app-257cfe1004c7ff.js","./assets/data-fb4cfddff06583.js","./assets/style-aff492aa7f1135.css"].map(path=>new URL(path,SCOPE).href);
 const ALLOWED=new Set(URLS);
 self.addEventListener('install',event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(URLS.map(url=>new Request(url,{cache:'reload'})));})());});
 self.addEventListener('activate',event=>{event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith(PREFIX)&&key!==CACHE)await caches.delete(key);await self.clients.claim();})());});

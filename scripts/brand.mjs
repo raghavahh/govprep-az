@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 const replacements=[
- ['web/index.html','<title>A–Z | Your preparation, one place.</title>','<meta name="author" content="Pithani Raghavendra"><title>Raghavendra’s GovPrep A–Z</title>'],
+ ['web/template.html','<title>A–Z | Your preparation, one place.</title>','<title>Raghavendra’s GovPrep A–Z</title>'],
  ['web/app.js','<strong>Gov Jobs</strong><small>LEARN. PRACTISE. GROW.</small>','<strong>GovPrep A–Z</strong><small>BY RAGHAVENDRA</small>'],
  ['web/app.js','<strong>Your learning space</strong>','<strong>Raghavendra’s space</strong>'],
  ['web/app.js','YOUR PREPARATION, ONE PLACE','RAGHAVENDRA’S PREPARATION SPACE'],

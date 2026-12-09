@@ -2,12 +2,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 const runtime=['app.js','core.js','academy.js','learning.js','pwa.js','data.js','style.css','icon.svg','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png'];
-export function buildPwa(){
- const hash=crypto.createHash('sha256');for(const file of runtime)hash.update(fs.readFileSync(path.join('web',file)));hash.update(fs.readFileSync('web/index.html'));hash.update(fs.readFileSync(new URL(import.meta.url)));const revision=hash.digest('hex').slice(0,14);
+export function buildPwa(releaseFiles){
+ const hash=crypto.createHash('sha256');for(const file of runtime)hash.update(fs.readFileSync(path.join('web',file)));hash.update(fs.readFileSync('web/template.html'));hash.update(fs.readFileSync(new URL(import.meta.url)));hash.update(JSON.stringify(releaseFiles));const revision=hash.digest('hex').slice(0,14);
  for(const [directory,prefix]of [['web',''],['.','web/']]){
   const manifest={id:'./',name:'Raghavendra’s GovPrep A–Z',short_name:'GovPrep A–Z',description:'Topic-by-topic government exam preparation, notes, practice and progress.',lang:'en-IN',start_url:'./#dashboard',scope:'./',display:'standalone',background_color:'#f6f7f9',theme_color:'#1f5946',orientation:'any',icons:[{src:prefix+'icons/icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:prefix+'icons/icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:prefix+'icons/maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}],shortcuts:[{name:'Continue learning',url:'./#dashboard'},{name:'Study topics',url:'./#curriculum'},{name:'Practice',url:'./#practice'}]};
   fs.writeFileSync(path.join(directory,'manifest.webmanifest'),JSON.stringify(manifest,null,2)+'\n');
-  const files=['./','./index.html','./manifest.webmanifest',...runtime.map(f=>'./'+prefix+f)];
+  const files=['./','./index.html','./manifest.webmanifest',...['icon.svg','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png',...releaseFiles].map(f=>'./'+prefix+f)];
   const worker=`/* GovPrep A-Z offline app shell. Video media is never cached. */
 const REVISION=${JSON.stringify(revision)};
 const SCOPE=new URL(self.registration.scope);
