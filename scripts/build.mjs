@@ -11,6 +11,11 @@ fs.writeFileSync('web/data.js','window.AZ_DATA='+JSON.stringify(data).replace(/<
 fs.mkdirSync('dist',{recursive:true});
 for(const file of fs.readdirSync('web'))fs.copyFileSync(path.join('web',file),path.join('dist',file));
 const html=fs.readFileSync('web/index.html','utf8');
+// GitHub Pages publishes main/(root). Keep all assets relative so the
+// project site works under /govprep-az/ without a custom domain.
+const githubIndex=html.replace('href="icon.svg"','href="web/icon.svg"').replace('href="style.css"','href="web/style.css"').replace('src="data.js"','src="web/data.js"').replace('src="app.js"','src="web/app.js"');
+fs.writeFileSync('index.html',githubIndex);
+fs.writeFileSync('.nojekyll','');
 const css=fs.readFileSync('web/style.css','utf8');
 const core=fs.readFileSync('web/core.js','utf8').replace(/export /g,'');
 const app=fs.readFileSync('web/app.js','utf8').replace(/^import [^\n]+\n/,'');

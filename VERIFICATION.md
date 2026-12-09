@@ -1,5 +1,11 @@
 # Verification record — 9 December 2026
 
+## GitHub Pages correction
+
+GitHub Pages had been enabled for `main` at the repository root, but no root `index.html` existed. This caused the README to appear instead of the application. The build now generates that entry point with relative `web/` assets, plus `.nojekyll`. The site displays Pithani Raghavendra’s name. All three project Markdown documents remain included in the source repository.
+
+Target: https://raghavahh.github.io/govprep-az/
+
 ## Delivered content
 
 | Item | Count / result |

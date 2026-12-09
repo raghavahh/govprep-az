@@ -1,4 +1,12 @@
-# A–Z Gov Jobs — study space
+# Raghavendra’s GovPrep A–Z
+
+**Website:** https://raghavahh.github.io/govprep-az/
+
+Created by **Pithani Raghavendra**. Use the website directly in your browser; no download or terminal setup is needed for the hosted version.
+
+GitHub Pages uses `main` → `/(root)`. The root `index.html` loads the application from `web/` using relative URLs, so it works under `/govprep-az/`. The `.nojekyll` file ensures that GitHub serves the app directly rather than turning this README into the homepage. Run the build before pushing source changes.
+
+All project Markdown documents are tracked: this README, `VERIFICATION.md`, and `gov-jobs-az-lifetime-v2.md`.
 
 Open **GOV_JOBS_AZ.html** in a modern browser to use the self-contained version. It includes the complete curriculum, chapter resources, learning guides, practice questions and all interface code. Video viewing needs an internet connection. The application itself has no external package or font dependency.
 
@@ -44,7 +52,7 @@ node --test tests/core.test.mjs tests/render.test.mjs
 
 The checks cover curriculum preservation, source-document consistency, resource references, timestamp targets, state transitions, backup validation, search, date handling, question keys, generated markup and all nine screen render functions. Render smoke tests use a DOM adapter; they are not real-browser or visual layout tests.
 
-Real-browser QA could not be completed because the available embedded browser could not reach the local preview, and local-file previews were blocked by its URL policy. Publication was attempted through the supported hosting workflow but stopped when the execution environment could not resolve the hosting Git server. No public or private live website was deployed.
+Local preview checks were originally blocked by environment restrictions. GitHub Pages is now the publishing target. See `VERIFICATION.md` for the latest deployment and live-browser verification results. The earlier unpublished hosting registration is not required for GitHub Pages.
 
 ## Editing
 
