@@ -110,17 +110,17 @@ function createPwa({notify}){
   window.addEventListener('appinstalled',()=>{state.installed=true;state.installable=false;deferredPrompt=null;notify('App installed. Your study space is ready.');refresh();});
   window.addEventListener('online',()=>{state.online=true;refresh();registration?.update().catch(()=>{});});window.addEventListener('offline',()=>{state.online=false;refresh();});
   if(!state.supported)return;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(updateRequested)location.reload();});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{state.updateReady=false;refresh();if(updateRequested)location.reload();});
   try{
    const revision=document.querySelector('meta[name="app-version"]')?.content||'development';
    registration=await navigator.serviceWorker.register(new URL('./sw.js?v='+encodeURIComponent(revision),document.baseURI),{scope:new URL('./',document.baseURI).pathname,updateViaCache:'none'});
-   const waiting=()=>{if(registration.waiting){state.updateReady=true;refresh();}};waiting();
+   const waiting=()=>{state.updateReady=Boolean(registration.waiting);refresh();};waiting();
    registration.addEventListener('updatefound',()=>{const worker=registration.installing;if(worker)worker.addEventListener('statechange',()=>{if(worker.state==='installed'){waiting();if(!navigator.serviceWorker.controller){state.offlineReady=true;refresh();}}});});
    await navigator.serviceWorker.ready;state.offlineReady=true;refresh();registration.update().catch(()=>{});
   }catch{notify('Offline setup did not finish. You can still study online and your progress.');}
  }
  async function install(){if(state.installed){notify('This app is already installed.');return;}if(deferredPrompt){const prompt=deferredPrompt;deferredPrompt=null;await prompt.prompt();const result=await prompt.userChoice;state.installable=false;notify(result.outcome==='accepted'?'Installation requested.':'You can install later from your browser menu.');refresh();return;}notify('In Chrome or Edge: browser menu → Install app. On iPhone: Share → Add to Home Screen. Availability depends on your browser.');}
- function update(){if(registration?.waiting){updateRequested=true;registration.waiting.postMessage({type:'SKIP_WAITING'});}else notify('You are using the current available version.');}
+ function update(){if(registration?.waiting){updateRequested=true;registration.waiting.postMessage({type:'SKIP_WAITING'});}else{state.updateReady=false;refresh();notify('You are using the current available version.');}}
  return {state,init,install,update,refresh};
 }
 

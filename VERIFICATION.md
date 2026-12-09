@@ -68,3 +68,5 @@ JavaScript syntax checks also passed. The source archive is checked for its expe
 - Complete professional/optional syllabi and current official notice-level exam mappings remain incomplete. No future recruitment schedule or personal eligibility is asserted.
 
 The release is a working study organizer and an initial resource collection. These limits prevent calling it a fully reviewed A–Z lifetime course.
+
+Live GitHub Pages check: topic player rendered inside the site, timestamped lesson entry opened, and the 390 px mobile layout was inspected. Fingerprinted assets prevent mixed cached versions. Offline cache behavior is covered by controlled service-worker tests; installation on a physical phone has not been tested. Update status now clears when a waiting worker is no longer present.
